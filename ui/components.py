@@ -105,9 +105,9 @@ def kpi_card(label: str, value: str, sub: str = "", icon: str = "box", tone: str
 
 def brand() -> None:
     st.markdown(
-        '<div class="brand"><div class="brand-logo">M</div><div>'
-        '<div class="brand-name">MiniERP AI</div>'
-        '<div class="brand-sub">Akıllı Stok Yönetimi</div></div></div>',
+        '<div class="brand"><div class="brand-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 2l7 19-7-4-7 4z"/></svg></div><div>'
+        '<div class="brand-name">ERPilot AI</div>'
+        '<div class="brand-sub">AI destekli stok yönetimi</div></div></div>',
         unsafe_allow_html=True,
     )
 

@@ -1,4 +1,4 @@
-# 📦 MiniERP AI — Akıllı Stok Yönetim Sistemi
+# 🧭 ERPilot AI — Stok Yönetiminde Yapay Zekâ Yardımcı Pilotunuz
 
 > Küçük ve orta ölçekli işletmeler için **yerel yapay zekâ destekli** stok yönetimi.
 > Veriler PostgreSQL'de, AI asistanı Ollama + Qwen 2.5 ile **tamamen bilgisayarınızda** çalışır; hiçbir stok verisi internete gönderilmez.
@@ -9,16 +9,16 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen%202.5-000000)
-[![tests](https://github.com/mertmmercan/MiniERP-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/mertmmercan/MiniERP-AI/actions/workflows/tests.yml)
+[![tests](https://github.com/mertmmercan/ERPilot-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/mertmmercan/ERPilot-AI/actions/workflows/tests.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**EN:** MiniERP AI is a local-first inventory management app (Streamlit + PostgreSQL) with an on-device AI assistant (Ollama + Qwen 2.5). All numbers are computed deterministically in Python; the LLM only explains them, so it can never invent purchase quantities.
+**EN:** ERPilot AI is a local-first inventory management app (Streamlit + PostgreSQL) with an on-device AI assistant (Ollama + Qwen 2.5). All numbers are computed deterministically in Python; the LLM only explains them, so it can never invent purchase quantities.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
 ## Neden?
 
-Küçük işletmelerde stok takibi çoğunlukla Excel'de yürür: miktarlar güncel kalmaz, kritik seviyeler geç fark edilir, siparişler fazla ya da eksik verilir. MiniERP AI tek bir problemi — **stok yönetimini** — iyi çözmeye odaklanır.
+Küçük işletmelerde stok takibi çoğunlukla Excel'de yürür: miktarlar güncel kalmaz, kritik seviyeler geç fark edilir, siparişler fazla ya da eksik verilir. ERPilot AI tek bir problemi — **stok yönetimini** — iyi çözmeye odaklanır.
 
 ## Özellikler
 
@@ -75,8 +75,8 @@ flowchart LR
 **Gereksinimler:** Python 3.11+, PostgreSQL 13+, [Ollama](https://ollama.com) (AI için, isteğe bağlı)
 
 ```bash
-git clone https://github.com/mertmmercan/MiniERP-AI.git
-cd MiniERP-AI
+git clone https://github.com/mertmmercan/ERPilot-AI.git
+cd ERPilot-AI
 
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
@@ -91,12 +91,12 @@ python scripts/seed_data.py   # isteğe bağlı: 18 ürün, ~500 hareketlik demo
 streamlit run app.py
 ```
 
-Uygulama `http://localhost:8501` adresinde açılır. `minierp` veritabanı ve tablolar ilk çalıştırmada otomatik oluşturulur.
+Uygulama `http://localhost:8501` adresinde açılır. `erpilot` veritabanı ve tablolar ilk çalıştırmada otomatik oluşturulur.
 
 ### Kendi verinizle kullanım
 
 - Demo verisi **isteğe bağlıdır**. `seed_data.py` çalıştırmazsanız uygulama boş başlar; kategorilerinizi ve ürünlerinizi **Ürün Yönetimi** sayfasından ekleyin.
-- Demoyu denedikten sonra temiz bir başlangıç için veritabanını silin (`DROP DATABASE minierp;`) — uygulama bir sonraki açılışta boş olarak yeniden oluşturur.
+- Demoyu denedikten sonra temiz bir başlangıç için veritabanını silin (`DROP DATABASE erpilot;`) — uygulama bir sonraki açılışta boş olarak yeniden oluşturur.
 - Mevcut stoklarınızı aktarırken ürünü eklerken **Açılış stoğu** alanını kullanın; bu miktar geçmişe "Açılış stoğu" hareketi olarak yazılır.
 - Tüm ayarlar `.env` dosyasındadır: farklı veritabanı adı, uzak bir PostgreSQL sunucusu veya farklı bir Ollama modeli (`qwen2.5:3b`, `llama3.1` vb.) kullanabilirsiniz.
 - `.env` dosyası `.gitignore` içindedir; şifreniz depoya gönderilmez.
@@ -133,7 +133,7 @@ Testler bellek içi SQLite kullanır, PostgreSQL gerektirmez ve her push'ta GitH
 ## Proje yapısı
 
 ```
-MiniERP-AI/
+ERPilot-AI/
 ├── app.py                  # Giriş noktası, navigasyon, DB başlatma
 ├── config.py               # .env ayarları
 ├── database/

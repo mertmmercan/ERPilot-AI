@@ -1,11 +1,11 @@
-"""MiniERP AI – giriş noktası.  Çalıştırma: streamlit run app.py"""
+"""ERPilot AI – giriş noktası.  Çalıştırma: streamlit run app.py"""
 import streamlit as st
 
 from ai import ollama_client
 from config import DATABASE_URL
 from ui import components as ui
 
-st.set_page_config(page_title="MiniERP AI", page_icon="📦", layout="wide")
+st.set_page_config(page_title="ERPilot AI", page_icon="🧭", layout="wide")
 ui.inject_css()
 
 
@@ -32,7 +32,7 @@ Bağlanılmaya çalışılan adres: `{safe_url}`
 
 1. PostgreSQL servisinin çalıştığından emin olun.
 2. Proje klasöründeki `.env` dosyasında `DATABASE_URL` değerini kontrol edin
-   (örnek: `postgresql+psycopg2://postgres:SIFRENIZ@localhost:5432/minierp`).
+   (örnek: `postgresql+psycopg2://postgres:SIFRENIZ@localhost:5432/erpilot`).
 3. Sayfayı yenileyin.
 """
     )
